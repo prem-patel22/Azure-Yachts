@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section class="yacht-hero">
+  <img src="{{ yacht.image }}" alt="{{ yacht.name }}" class="yacht-hero-img">
+  <div class="yacht-hero-overlay"></div>
+  <div class="yacht-hero-content">
+    <p class="overline" data-aos="fade-up">{{ yacht.builder }} • {{ yacht.year }}</p>
+    <h1 data-aos="fade-up" data-aos-delay="200">{{ yacht.name }}</h1>
+    <p class="tagline" data-aos="fade-up" data-aos-delay="400">{{ yacht.tagline }}</p>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs-bar">
+  <div data-aos="fade-up"><h3>{{ yacht.length }}</h3><p>Length</p></div>
+  <div data-aos="fade-up" data-aos-delay="100"><h3>{{ yacht.guests }}</h3><p>Guests</p></div>
+  <div data-aos="fade-up" data-aos-delay="200"><h3>{{ yacht.cabins }}</h3><p>Cabins</p></div>
+  <div data-aos="fade-up" data-aos-delay="300"><h3>{{ yacht.crew }}</h3><p>Crew</p></div>
+  <div data-aos="fade-up" data-aos-delay="400"><h3>{{ yacht.speed }}</h3><p>Speed</p></div>
+</section>
+
+<!-- BUY OR RENT -->
+<section class="buy-rent">
+  <div class="section-header" data-aos="fade-up"><p class="overline">— ACQUIRE</p><h2>Own It or Charter It</h2></div>
+  <div class="options-grid">
+    <div class="option-card buy" data-aos="fade-right">
+      <i class="fas fa-key"></i>
+      <h3>Purchase</h3>
+      <p class="price">{{ yacht.buy_price }}</p>
+      <p>Become the proud owner of this magnificent vessel with full bespoke ownership privileges.</p>
+      <button class="btn btn-primary" onclick="openInquiry('buy', '{{ yacht.name }}')">Buy Now</button>
+    </div>
+    <div class="option-card rent" data-aos="fade-left">
+      <i class="fas fa-anchor"></i>
+      <h3>Charter</h3>
+      <p class="price">{{ yacht.rent_price }}</p>
+      <p>Enjoy the ultimate luxury experience without ownership commitment. Crew and concierge included.</p>
+      <button class="btn btn-primary" onclick="openInquiry('rent', '{{ yacht.name }}')">Charter Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIPTION & GALLERY -->
+<section class="yacht-content">
+  <div class="yacht-desc" data-aos="fade-up">
+    <p class="overline">— ABOUT</p>
+    <h2>A Floating Sanctuary</h2>
+    <p>{{ yacht.description }}</p>
+    <div class="features-list">
+      {% for f in yacht.features %}
+      <span><i class="fas fa-check"></i> {{ f }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="gallery">
+    {% for img in yacht.gallery %}
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 100 }}">
+      <img src="{{ img }}" alt="{{ yacht.name }} gallery" loading="lazy">
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- LUXURY CARS -->
+<section class="luxury-section">
+  <div class="section-header" data-aos="fade-up">
+    <p class="overline">— GROUND TRANSPORT</p>
+    <h2>Luxury Cars Available</h2>
+    <p>Pair your yacht with a world-class automobile at every port.</p>
+  </div>
+  <div class="luxury-grid">
+    {% for c in cars %}
+    <div class="luxury-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+      <div class="luxury-img"><img src="{{ c.image }}" alt="{{ c.name }}" loading="lazy"></div>
+      <div class="luxury-info">
+        <h4>{{ c.name }}</h4>
+        <p class="luxury-spec">{{ c.specs }}</p>
+        <div class="luxury-prices">
+          <span>Buy: <b>{{ c.price }}</b></span>
+          <span>Rent: <b>{{ c.rent }}</b></span>
+        </div>
+        <button class="btn-mini" onclick="openInquiry('add', '{{ c.name }}')">Add to Package</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- HELICOPTERS -->
+<section class="luxury-section dark">
+  <div class="section-header" data-aos="fade-up">
+    <p class="overline">— SKY TRANSFERS</p>
+    <h2>Private Helicopters</h2>
+    <p>Land directly on your yacht's helipad in style.</p>
+  </div>
+  <div class="luxury-grid">
+    {% for h in choppers %}
+    <div class="luxury-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+      <div class="luxury-img"><img src="{{ h.image }}" alt="{{ h.name }}" loading="lazy"></div>
+      <div class="luxury-info">
+        <h4>{{ h.name }}</h4>
+        <p class="luxury-spec">{{ h.specs }}</p>
+        <div class="luxury-prices">
+          <span>Buy: <b>{{ h.price }}</b></span>
+          <span>Charter: <b>{{ h.rent }}</b></span>
+        </div>
+        <button class="btn-mini" onclick="openInquiry('add', '{{ h.name }}')">Add to Package</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PRIVATE JETS -->
+<section class="luxury-section">
+  <div class="section-header" data-aos="fade-up">
+    <p class="overline">— GLOBAL TRAVEL</p>
+    <h2>Private Jets</h2>
+    <p>Travel the world with our partner jet fleet.</p>
+  </div>
+  <div class="luxury-grid">
+    {% for j in jets %}
+    <div class="luxury-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+      <div class="luxury-img"><img src="{{ j.image }}" alt="{{ j.name }}" loading="lazy"></div>
+      <div class="luxury-info">
+        <h4>{{ j.name }}</h4>
+        <p class="luxury-spec">{{ j.specs }}</p>
+        <div class="luxury-prices">
+          <span>Buy: <b>{{ j.price }}</b></span>
+          <span>Charter: <b>{{ j.rent }}</b></span>
+        </div>
+        <button class="btn-mini" onclick="openInquiry('add', '{{ j.name }}')">Add to Package</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- INQUIRY MODAL -->
+<div id="inquiryModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeInquiry()">&times;</span>
+    <h2 id="modalTitle">Inquiry</h2>
+    <form id="inquiryForm">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <textarea placeholder="Tell us your requirements..." rows="4"></textarea>
+      <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

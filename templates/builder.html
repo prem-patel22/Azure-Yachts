@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg builder-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content" data-aos="fade-up">
+    <p class="overline">— DESIGN STUDIO</p>
+    <h1>Build Your Dream Yacht</h1>
+    <p>Configure every detail. Crafted exclusively for you.</p>
+  </div>
+</section>
+
+<section class="builder-section">
+  <div class="builder-preview" data-aos="fade-right">
+    <img id="yachtPreview" src="https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1600&q=80" alt="Custom Yacht">
+    <div class="preview-overlay">
+      <h3 id="yachtNameDisplay">White Custom Yacht</h3>
+      <p>Estimated Build Time: <span id="buildTime">44 months</span></p>
+      <h2 id="priceDisplay">$62,000,000</h2>
+    </div>
+  </div>
+
+  <div class="builder-options" data-aos="fade-left">
+    <h2>Configure Your Yacht</h2>
+
+    <div class="option-group">
+      <label>Yacht Length</label>
+      <input type="range" id="lengthSlider" min="40" max="150" value="80">
+      <span><b id="lengthVal">80</b> meters</span>
+    </div>
+
+    <div class="option-group">
+      <label>Hull Type</label>
+      <div class="option-buttons">
+        <button class="opt-btn active" data-opt="hull" data-val="Steel">Steel</button>
+        <button class="opt-btn" data-opt="hull" data-val="Aluminum">Aluminum</button>
+        <button class="opt-btn" data-opt="hull" data-val="Composite">Composite</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Exterior Color</label>
+      <div class="color-options">
+        <span class="color active" style="background:#fff" data-color="White"></span>
+        <span class="color" style="background:#1a2238" data-color="Navy"></span>
+        <span class="color" style="background:#000" data-color="Black"></span>
+        <span class="color" style="background:#c9a961" data-color="Gold"></span>
+        <span class="color" style="background:#7a7a7a" data-color="Silver"></span>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Premium Add-ons</label>
+      <div class="checkbox-grid">
+        <label class="check"><input type="checkbox" data-feature="Helipad"> Helipad</label>
+        <label class="check"><input type="checkbox" data-feature="Submarine"> Personal Submarine</label>
+        <label class="check"><input type="checkbox" data-feature="Pool"> Infinity Pool</label>
+        <label class="check"><input type="checkbox" data-feature="Cinema"> Private Cinema</label>
+        <label class="check"><input type="checkbox" data-feature="Spa"> Spa & Sauna</label>
+        <label class="check"><input type="checkbox" data-feature="Beach Club"> Beach Club</label>
+        <label class="check"><input type="checkbox" data-feature="Gym"> Pro Gym</label>
+        <label class="check"><input type="checkbox" data-feature="Dive Center"> Diving Center</label>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>Interior Style</label>
+      <select id="interiorStyle">
+        <option>Modern Minimalist</option>
+        <option>Classic European</option>
+        <option>Art Deco</option>
+        <option>Asian Fusion</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary btn-large" onclick="submitBuild()">Request Build Quote</button>
+  </div>
+</section>
+{% endblock %}

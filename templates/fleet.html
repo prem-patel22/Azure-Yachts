@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg fleet-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content" data-aos="fade-up">
+    <p class="overline">— DISCOVER</p>
+    <h1>The Azure Fleet</h1>
+    <p>Masterpieces engineered for the world's most discerning travelers.</p>
+  </div>
+</section>
+
+<section class="fleet-section">
+  <div class="filter-bar" data-aos="fade-up">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="mega">Mega Yachts</button>
+    <button class="filter" data-filter="super">Super Yachts</button>
+    <button class="filter" data-filter="sport">Sport Yachts</button>
+  </div>
+
+  <div class="fleet-grid">
+    {% for y in yachts %}
+    <div class="fleet-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+      <div class="fleet-img"><img src="{{ y.image }}" alt="{{ y.name }}" loading="lazy"></div>
+      <div class="fleet-content">
+        <span class="fleet-tag">{{ y.builder }}</span>
+        <h3>{{ y.name }}</h3>
+        <p>{{ y.tagline }}</p>
+        <ul class="fleet-specs">
+          <li><strong>Length</strong>{{ y.length }}</li>
+          <li><strong>Guests</strong>{{ y.guests }}</li>
+          <li><strong>Speed</strong>{{ y.speed }}</li>
+          <li><strong>Year</strong>{{ y.year }}</li>
+        </ul>
+        <div class="fleet-prices">
+          <div><span>Buy From</span><strong>{{ y.buy_price }}</strong></div>
+          <div><span>Charter</span><strong>{{ y.rent_price }}</strong></div>
+        </div>
+        <a href="{{ url_for('yacht_detail', yacht_id=y.id) }}" class="btn btn-primary">View Details</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

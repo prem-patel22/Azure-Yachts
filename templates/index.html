@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video">
+    <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=2000&q=80" alt="Luxury Yacht">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-sub" data-aos="fade-up">EST. 1985 • MONACO</p>
+    <h1 class="hero-title">
+      <span class="word">Sail</span>
+      <span class="word">Beyond</span>
+      <span class="word">Imagination</span>
+    </h1>
+    <p class="hero-desc" data-aos="fade-up" data-aos-delay="800">Discover the world's finest collection of mega yachts, masterfully crafted for those who demand the extraordinary.</p>
+    <div class="hero-btns" data-aos="fade-up" data-aos-delay="1000">
+      <a href="{{ url_for('fleet') }}" class="btn btn-primary">Explore Fleet <i class="fas fa-arrow-right"></i></a>
+      <a href="{{ url_for('builder') }}" class="btn btn-outline">Design Yours</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat" data-aos="fade-up"><h2 data-count="120">0</h2><p>Yachts Sold</p></div>
+  <div class="stat" data-aos="fade-up" data-aos-delay="100"><h2 data-count="40">0</h2><p>Years Experience</p></div>
+  <div class="stat" data-aos="fade-up" data-aos-delay="200"><h2 data-count="85">0</h2><p>Countries</p></div>
+  <div class="stat" data-aos="fade-up" data-aos-delay="300"><h2 data-count="500">0</h2><p>Clients Served</p></div>
+</section>
+
+<!-- FEATURED FLEET -->
+<section class="featured">
+  <div class="section-header" data-aos="fade-up">
+    <p class="overline">— OUR FLEET</p>
+    <h2>Masterpieces of the Sea</h2>
+  </div>
+  <div class="yacht-grid">
+    {% for y in yachts %}
+    <div class="yacht-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 150 }}">
+      <div class="yacht-img"><img src="{{ y.image }}" alt="{{ y.name }}" loading="lazy"></div>
+      <div class="yacht-info">
+        <span class="yacht-length">{{ y.length }}</span>
+        <h3>{{ y.name }}</h3>
+        <p>{{ y.tagline }}</p>
+        <div class="yacht-meta">
+          <span><i class="fas fa-users"></i> {{ y.guests }}</span>
+          <span><i class="fas fa-bed"></i> {{ y.cabins }}</span>
+          <span><i class="fas fa-tachometer-alt"></i> {{ y.speed }}</span>
+        </div>
+        <a href="{{ url_for('yacht_detail', yacht_id=y.id) }}" class="yacht-link">View Yacht <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PARALLAX BANNER -->
+<section class="parallax-banner">
+  <div class="parallax-content" data-aos="zoom-in">
+    <h2>Where Dreams Set Sail</h2>
+    <p>Every wave tells a story. Let yours be legendary.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-header" data-aos="fade-up">
+    <p class="overline">— BESPOKE SERVICES</p>
+    <h2>Beyond Yachts</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-aos="fade-up"><i class="fas fa-anchor"></i><h3>Yacht Charter</h3><p>Weekly to monthly luxury charter experiences worldwide.</p></div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-helicopter"></i><h3>Helicopter Transfer</h3><p>Seamless transfers via private chopper to your yacht.</p></div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-plane"></i><h3>Private Jet</h3><p>Global jet partners for instant departures.</p></div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="300"><i class="fas fa-car"></i><h3>Luxury Cars</h3><p>Rolls Royce, Bentley & more await at every port.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header" data-aos="fade-up"><p class="overline">— TESTIMONIALS</p><h2>Words From Our Owners</h2></div>
+  <div class="testimonial-slider">
+    <div class="testimonial active"><p>"Azure delivered beyond every expectation. The Phantom is a floating palace."</p><h4>— Alexander R., Dubai</h4></div>
+    <div class="testimonial"><p>"From design to delivery, pure perfection. Worth every dollar."</p><h4>— Sofia M., Monaco</h4></div>
+    <div class="testimonial"><p>"The most professional yacht brokerage on the planet."</p><h4>— James K., New York</h4></div>
+  </div>
+</section>
+
+{% endblock %}
